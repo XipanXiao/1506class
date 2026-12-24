@@ -33,6 +33,33 @@ function column_exists($medoo, $table, $column) {
     ])->fetchColumn() > 0;
 }
 
+function column_is_nullable($medoo, $table, $column) {
+  return $medoo->query("
+      SELECT IS_NULLABLE = 'YES'
+      FROM information_schema.columns
+      WHERE table_schema = DATABASE()
+        AND table_name = :tableName
+        AND column_name = :columnName
+  ", [
+      ':tableName' => $table,
+      ':columnName' => $column
+  ])->fetchColumn();
+}
+
+function make_user_address_optional($medoo) {
+  if (!column_is_nullable($medoo, "users", "street") ||
+      !column_is_nullable($medoo, "users", "city")) {
+    $medoo->query("ALTER TABLE users
+        MODIFY street VARCHAR(255) NULL,
+        MODIFY city VARCHAR(32) NULL;");
+    echo get_db_error2($medoo);
+  }
+
+  // Puerto Rico is appended to the U.S. state list, preserving existing indexes.
+  $medoo->update2("users", ["country" => "US", "state" => 51],
+      ["country" => "PR"]);
+}
+
 function add_district_cfo($medoo) {
   if (column_exists($medoo, "districts", "paypal_client_id")) {
     return;
@@ -350,6 +377,7 @@ function add_third_course($medoo) {
   echo get_db_error2($medoo);
 }
 
-add_third_course($medoo)
+make_user_address_optional($medoo);
+add_third_course($medoo);
 ?>
 </html>

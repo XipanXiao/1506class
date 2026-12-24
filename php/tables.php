@@ -383,6 +383,10 @@ function update_user($user) {
       $filter = 
           $key == "email" ? FILTER_SANITIZE_EMAIL : FILTER_SANITIZE_STRING; 
       $datas[$key] = filter_input(INPUT_POST, $key, $filter);
+      if (($key == "street" || $key == "city") &&
+          !strlen(trim((string)$datas[$key]))) {
+        $datas[$key] = null;
+      }
     }
   }
 

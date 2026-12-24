@@ -48,6 +48,12 @@ define('user_editor/user_editor',
           return perm.isDistrictAdmin();
         };
 
+        $scope.addressValid = function(user) {
+          return user && user.zip && user.country &&
+              user.state !== null && user.state !== undefined &&
+              user.state !== '';
+        };
+
         $scope.$watch('user', function(user) {
           $scope.editing = null;
           if ($scope.user && !$scope.user.classInfo) {

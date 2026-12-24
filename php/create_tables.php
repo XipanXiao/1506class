@@ -228,9 +228,11 @@ CREATE TABLE users(
 
             im VARCHAR(16),
             phone VARCHAR(16),
-            city VARCHAR(32),
-            state VARCHAR(8),
-            country VARCHAR(16),
+            street VARCHAR(255) NULL,
+            city VARCHAR(32) NULL,
+            state TINYINT NOT NULL,
+            country CHAR(2) NOT NULL,
+            zip VARCHAR(16) NOT NULL,
 
             occupation VARCHAR(20),
             skills VARCHAR(16),

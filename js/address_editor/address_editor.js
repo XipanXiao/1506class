@@ -49,7 +49,7 @@ define('address_editor/address_editor', ['services', 'utils'], function() {
         });
       },
 
-      templateUrl : 'js/address_editor/address_editor.html?tag=201806141132'
+      templateUrl : 'js/address_editor/address_editor.html?tag=202612241423'
     };
   });
 });

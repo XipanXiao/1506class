@@ -383,7 +383,8 @@
             ng-options="staffTitleLabels[value] for value in staffTitleKeys">
         <div ng-if="error" class="error">{{error}}</div>
       </div>
-      <input type="submit" value="Save" ng-click="save()" class="css-table-cell">
+      <input type="submit" value="Save" ng-click="save()" class="css-table-cell"
+          ng-disabled="editing == 'address' && !addressValid(user)">
     </div>
   </div>
 </div>
