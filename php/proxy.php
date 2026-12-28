@@ -3,6 +3,37 @@ include_once 'config.php';
 include_once "datatype.php";
 include_once 'permission.php';
 
+// Zip-code geocoding for the public registration page: no login required.
+// This is deliberately narrow -- the caller supplies only a zip code, the
+// Google URL and API key are built server-side, so this cannot be used as
+// a general-purpose open proxy. The key comes from the server config
+// (data/config.php googleGeocodingApiKey, i.e. the GOOGLE_GEOCODING_API_KEY
+// environment variable) and is never sent to the browser.
+if (isset($_GET['geo'])) {
+  header('Content-Type: application/json');
+  $zip = trim($_GET['geo']);
+  if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/', $zip)) {
+    echo '{"status":"INVALID_REQUEST"}';
+    exit();
+  }
+  $apiKey = !empty($config->googleGeocodingApiKey) ?
+      $config->googleGeocodingApiKey : getenv('GOOGLE_GEOCODING_API_KEY');
+  if (empty($apiKey)) {
+    echo '{"status":"ERROR","error_message":"Geocoding not configured"}';
+    exit();
+  }
+  $url = 'https://maps.googleapis.com/maps/api/geocode/json' .
+      '?language=en&address=' . urlencode($zip) .
+      '&key=' . urlencode($apiKey);
+  $ch = curl_init($url);
+  curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+  curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+  $body = curl_exec($ch);
+  curl_close($ch);
+  echo $body === false ? '{"status":"ERROR"}' : $body;
+  exit();
+}
+
 if (empty($config->zbServiceUrl)) {
   echo '{"error": "Proxy disabled"}';
   exit();
