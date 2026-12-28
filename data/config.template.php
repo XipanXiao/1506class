@@ -19,7 +19,8 @@
     "username": "${MYSQL_USER}",
     "password": "${MYSQL_PASSWORD}",
     "dbname": "buddcourses",
-    "zbServiceUrl": "http://www.zhibei.info/zb"
+    "zbServiceUrl": "http://www.zhibei.info/zb",
+    "googleGeocodingApiKey": "${GOOGLE_GEOCODING_API_KEY}"
   },
   "bicw-class.appspot.com": {
     "servername": null,
@@ -27,13 +28,15 @@
     "username": "${MYSQL_USERNAME}",
     "password": "${MYSQL_PASSWORD}",
     "dbname": "buddcourses",
-    "zbServiceUrl": "http://www.zhibei.info/zb"
+    "zbServiceUrl": "http://www.zhibei.info/zb",
+    "googleGeocodingApiKey": "${GOOGLE_GEOCODING_API_KEY}"
   },
   "bicwclass.in": {
     "servername": "${MYSQL_SERVER}",
     "username": "${MYSQL_USERNAME}",
     "password": "${MYSQL_PASSWORD}",
-    "dbname": "${MYSQL_DATABASE}"
+    "dbname": "${MYSQL_DATABASE}",
+    "googleGeocodingApiKey": "${GOOGLE_GEOCODING_API_KEY}"
   },
   "closing": "*/?>"
 }
